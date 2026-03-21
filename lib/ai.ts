@@ -1,5 +1,4 @@
-import { generateText } from "ai";
-import { createOpenAI } from "@ai-sdk/openai";
+import { generateText, gateway } from "ai";
 import { SYSTEM_PROMPT } from "./system-prompt";
 import { promptResponseSchema } from "./prompt-schema";
 import { getMediaType, stripBase64Prefix } from "./image-utils";
@@ -9,10 +8,6 @@ import type {
   PromptSettings,
 } from "@/types/prompt";
 import { getModeConfig } from "./modes";
-
-const gateway = createOpenAI({
-  apiKey: process.env.AI_GATEWAY_API_KEY,
-});
 
 function buildUserPrompt(
   mode: ConversionMode,
@@ -76,7 +71,7 @@ export async function generatePrompt(
   const userPrompt = buildUserPrompt(mode, settings);
 
   const { text } = await generateText({
-    model: gateway("gpt-4o"),
+    model: gateway("openai/gpt-4o"),
     messages: [
       {
         role: "system",
